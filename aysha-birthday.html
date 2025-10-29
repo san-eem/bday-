@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday, Aysha!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css?family=Pacifico|Quicksand:400,700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    
+    /* ============================================ */
+    /* 🎨 CUSTOMIZE: Main Background & Colors      */
+    /* ============================================ */
+    body {
+      background: linear-gradient(135deg, #e8d5f2 0%, #f5e6e8 100%); /* ← Change default background */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Quicksand', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.6s ease;
+      padding: 20px;
+    }
+    
+    /* Floating particles */
+    .floating-particles {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+    }
+    
+    .particle {
+      position: absolute;
+      font-size: 18px;
+      animation: float-up 5s ease-in-out infinite;
+      opacity: 0;
+    }
+    
+    @keyframes float-up {
+      0% { transform: translateY(100vh) scale(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.5; }
+      100% { transform: translateY(-100vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+    
+    /* Main container */
+    .main-container {
+      background: rgba(255, 255, 255, 0.92); /* ← Pastel white with transparency */
+      border-radius: 35px;
+      box-shadow: 0 15px 50px rgba(200, 180, 220, 0.4); /* ← Pastel shadow */
+      padding: 50px 40px;
+      text-align: center;
+      max-width: 650px;
+      width: 100%;
+      position: relative;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      border: 3px solid rgba(232, 213, 242, 0.5); /* ← Pastel border */
+    }
+    
+    .main-container:hover {
+      box-shadow: 0 20px 60px rgba(200, 180, 220, 0.6);
+      transform: translateY(-3px);
+    }
+    
+    /* ============================================ */
+    /* 🎨 CUSTOMIZE: Heading Colors & Fonts        */
+    /* ============================================ */
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #b19cd9; /* ← Change main heading color (pastel purple) */
+      font-size: 3.2em;
+      margin: 0 0 15px 0;
+      text-shadow: 0 3px 15px rgba(177, 156, 217, 0.5);
+      animation: glow-text 3s infinite alternate;
+      line-height: 1.2;
+    }
+    
+    @keyframes glow-text {
+      0% { 
+        text-shadow: 0 3px 15px rgba(177, 156, 217, 0.5); 
+        transform: scale(1);
+      }
+      100% { 
+        text-shadow: 0 5px 25px rgba(177, 156, 217, 0.8), 0 0 30px rgba(200, 180, 220, 0.6); 
+        transform: scale(1.02);
+      }
+    }
+    
+    h2 {
+      font-family: 'Pacifico', cursive;
+      color: #c8a4d8; /* ← Section heading color */
+      font-size: 2em;
+      margin: 30px 0 20px 0;
+    }
+    
+    /* ============================================ */
+    /* 🎨 CUSTOMIZE: Paragraph & Text Colors       */
+    /* ============================================ */
+    p, .subtitle {
+      color: #9b8fb3; /* ← Change paragraph text color (pastel purple-gray) */
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    
+    /* 🎨 Paragraph page specific styling */
+    .paragraph-content {
+      text-align: left;
+      color: #7a6d93;
+      font-size: 1.1em;
+      line-height: 1.8;
+      margin: 25px 0;
+      padding: 20px;
+      background: rgba(245, 230, 240, 0.4);
+      border-radius: 15px;
+      border-left: 4px solid #c8a4d8;
+    }
+    
+    .output-text {
+      color: #d4a5d4; /* ← Activity output text color */
+      font-weight: 600;
+      font-size: 1.1em;
+      margin: 15px 0;
+      line-height: 1.6;
+    }
+    
+    /* ============================================ */
+    /* 🎨 CUSTOMIZE: Button Colors                 */
+    /* ============================================ */
+    .btn {
+      background: linear-gradient(135deg, #d4b5e8 0%, #c8a4d8 50%, #b8a3d1 100%); /* ← Main button gradient (pastel purple) */
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      padding: 16px 40px;
+      font-size: 1.15em;
+      font-family: 'Pacifico', cursive;
+      cursor: pointer;
+      box-shadow: 0 6px 25px rgba(212, 181, 232, 0.5);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin: 12px 8px;
+      letter-spacing: 0.5px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    
+    .btn:hover:before {
+      width: 400px;
+      height: 400px;
+    }
+    
+    .btn:hover {
+      background: linear-gradient(135deg, #c8a4d8 0%, #b8a3d1 50%, #a89bc8 100%); /* ← Button hover gradient */
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 35px rgba(200, 164, 216, 0.7);
+    }
+    
+    .btn:active {
+      transform: translateY(-2px) scale(1.02);
+    }
+    
+    .small-btn {
+      padding: 10px 25px;
+      font-size: 0.95em;
+    }
+    
+    .bg-change-btn {
+      background: linear-gradient(135deg, #f5c4d6 0%, #e8b4cc 50%, #daa5bf 100%); /* ← Background change button (pastel pink) */
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1em;
+    }
+    
+    .bg-change-btn:hover {
+      background: linear-gradient(135deg, #e8b4cc 0%, #daa5bf 50%, #cc96b0 100%);
+    }
+    
+    /* Page sections */
+    .page-section {
+      display: none;
+    }
+    
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .divider {
+      width: 60%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4b5e8, transparent); /* ← Divider color */
+      margin: 25px auto;
+      border-radius: 2px;
+    }
+    
+    /* Activity cards */
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+    
+    .activity-card {
+      background: linear-gradient(135deg, #f5e6f0 0%, #fef5f8 100%); /* ← Activity card background (pastel) */
+      border-radius: 22px;
+      padding: 25px 20px;
+      box-shadow: 0 4px 20px rgba(212, 181, 232, 0.3);
+      transition: all 0.3s ease;
+      border: 2px solid rgba(232, 213, 242, 0.4);
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 30px rgba(200, 164, 216, 0.5);
+      background: linear-gradient(135deg, #fef5f8 0%, #fff 100%);
+    }
+    
+    .activity-icon {
+      font-size: 3.5em;
+      margin-bottom: 15px;
+      display: block;
+      animation: gentle-bounce 3s infinite;
+    }
+    
+    @keyframes gentle-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    
+    .activity-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.4em;
+      color: #b19cd9; /* ← Activity title color */
+      margin-bottom: 12px;
+    }
+    
+    .activity-description {
+      color: #9b8fb3; /* ← Activity description color */
+      font-size: 1em;
+      margin-bottom: 15px;
+    }
+    
+    /* Confetti canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    
+    /* Navigation buttons */
+    .nav-section {
+      margin: 25px 0;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.4em; }
+      .main-container { padding: 35px 25px; }
+      .btn { padding: 14px 30px; font-size: 1.05em; }
+      .activities-grid { grid-template-columns: 1fr; }
+    }
+    
+    @media (max-width: 480px) {
+      h1 { font-size: 2em; }
+      .main-container { padding: 25px 18px; }
+      .subtitle { font-size: 1.05em; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="floating-particles" id="floatingParticles"></div>
+
+  <div class="main-container">
+    
+    <!-- ============================================ -->
+    <!-- 📝 LANDING PAGE - CUSTOMIZE TEXT HERE       -->
+    <!-- ============================================ -->
+    <div id="landingPage" class="page-section active">
+      <!-- 🎨 CUSTOMIZE: Change name and message below -->
+      <h1>Happy Birthday, Aysha! 🌸</h1>
+      
+      <p class="subtitle">
+        Welcome to your special day celebration!<br>
+        Get ready for surprises, games, and magical moments!
+      </p>
+      
+      <div class="nav-section">
+        <button class="btn" onclick="showActivities()">
+          ✨ Explore Activities & Games
+        </button>
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="nav-section">
+        <button class="btn bg-change-btn" onclick="changeBackground()">
+          🎨 Change Background
+        </button>
+      </div>
+    </div>
+    
+    <!-- ============================================ -->
+    <!-- 📝 ACTIVITIES PAGE - CUSTOMIZE BELOW        -->
+    <!-- ============================================ -->
+    <div id="activitiesPage" class="page-section">
+      <!-- 🎨 CUSTOMIZE: Change heading text -->
+      <h1>Birthday Fun Zone! 🎉</h1>
+      
+      <p class="subtitle">Enjoy these special activities!</p>
+      
+      <div class="activities-grid">
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 1: Birthday Wishes -->
+        <div class="activity-card">
+          <span class="activity-icon">💝</span>
+          <div class="activity-title">Birthday Wishes</div>
+          <div class="activity-description">Get a special birthday message!</div>
+          <button class="btn small-btn" onclick="generateWish()">Get Wish</button>
+          <div class="output-text" id="wishOutput"></div>
+        </div>
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 2: Virtual Cake -->
+        <div class="activity-card">
+          <span class="activity-icon">🎂</span>
+          <div class="activity-title">Birthday Cake</div>
+          <div class="activity-description">Blow the candles and make a wish!</div>
+          <button class="btn small-btn" onclick="blowCandles()">Blow Candles</button>
+          <div class="output-text" id="cakeOutput"></div>
+        </div>
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 3: Gift Box -->
+        <div class="activity-card">
+          <span class="activity-icon">🎁</span>
+          <div class="activity-title">Mystery Gift</div>
+          <div class="activity-description">Open your special surprise gift!</div>
+          <button class="btn small-btn" onclick="openGift()">Open Gift</button>
+          <div class="output-text" id="giftOutput"></div>
+        </div>
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 4: Fortune Cookie -->
+        <div class="activity-card">
+          <span class="activity-icon">🥠</span>
+          <div class="activity-title">Fortune Cookie</div>
+          <div class="activity-description">Discover your birthday fortune!</div>
+          <button class="btn small-btn" onclick="getFortune()">Get Fortune</button>
+          <div class="output-text" id="fortuneOutput"></div>
+        </div>
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 5: Balloon Pop -->
+        <div class="activity-card">
+          <span class="activity-icon">🎈</span>
+          <div class="activity-title">Balloon Pop</div>
+          <div class="activity-description">Pop balloons for surprises!</div>
+          <button class="btn small-btn" onclick="popBalloon()">Pop!</button>
+          <div class="output-text" id="balloonOutput"></div>
+        </div>
+        
+        <!-- 🎨 CUSTOMIZE ACTIVITY 6: Spin Wheel -->
+        <div class="activity-card">
+          <span class="activity-icon">🎯</span>
+          <div class="activity-title">Lucky Spin</div>
+          <div class="activity-description">Spin the wheel for a prize!</div>
+          <button class="btn small-btn" onclick="spinWheel()">Spin!</button>
+          <div class="output-text" id="spinOutput"></div>
+        </div>
+        
+      </div>
+      
+      <div class="divider"></div>
+      
+      <div class="nav-section">
+        <button class="btn bg-change-btn" onclick="changeBackground()">
+          🎨 Change Background
+        </button>
+        
+        <!-- Button to show special message -->
+        <button class="btn" onclick="showParagraph()">
+          💌 A Special Message
+        </button>
+        
+        <button class="btn" onclick="showLanding()">
+          ⬅ Back to Home
+        </button>
+      </div>
+    </div>
+    
+    <!-- ============================================ -->
+    <!-- ✅ PARAGRAPH PAGE - YOUR PERSONAL MESSAGE   -->
+    <!-- ============================================ -->
+    <div id="paragraphPage" class="page-section">
+      <h2>To A Special Girl 💖</h2>
+      
+      <div class="paragraph-content">
+        <p>
+          Ayo, I know this is kinda late for wishing but happy birthday! Sorry for all the delay I created and the mess I made. I know I made it kinda bad.
+        </p>
+        
+        <p>
+          Well, here is the gift I was building for the last couple of days. Right now I'm freestyling a lot. Sorry I couldn't finish the edit because of this website—I think I cooked it though!
+        </p>
+        
+        <p>
+          Anyways, enough about me. As always Aysha, I would like to wish you a very big <strong>HAPPY BIRTHDAY!!</strong> 🎉
+        </p>
+        
+        <p>
+          And this is my gift. I mean, you did expect it when I told you yesterday. You're such an amazing, sweet, and kind person that I don't know why, but everyone will love to talk to you.
+        </p>
+        
+        <p>
+          Anyways, I don't know how to express a lot more because I have been coding since morning lol. But seriously, enjoy the birthday! You deserve all the happiness. 💖
+        </p>
+        
+        <p style="text-align: center; font-style: italic; color: #b19cd9; margin-top: 30px;">
+          With love, <br>
+          Your friend who stayed up coding this for you ✨
+        </p>
+      </div>
+      
+      <div class="nav-section">
+        <button class="btn bg-change-btn" onclick="changeBackground()">
+          🎨 Change Background
+        </button>
+        <button class="btn" onclick="showActivities()">
+          ⬅ Back to Activities
+        </button>
+      </div>
+    </div>
+    
+  </div>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <script>
+    // ========================================
+    // 🎨 CUSTOMIZE: Background Images/Colors
+    // ========================================
+    const backgrounds = [
+      'linear-gradient(135deg, #e8d5f2 0%, #f5e6e8 100%)',
+      'linear-gradient(135deg, #d4f1f4 0%, #f0e6f6 100%)',
+      'linear-gradient(135deg, #fde2e4 0%, #fad2e1 100%)',
+      'linear-gradient(135deg, #e2ece9 0%, #d6e5e3 100%)',
+      'linear-gradient(135deg, #fff5e4 0%, #ffe5ec 100%)',
+      'linear-gradient(135deg, #f5e6e8 0%, #d5e1df 100%)',
+      '#f5e6f0',
+      '#e8f5e9',
+      '#fff4e6',
+      'url("https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80")',
+      'url("https://images.unsplash.com/photo-1579546929518-9e396f3cc809?w=1920&q=80")',
+      'url("image.png")'
+    ];
+    
+    let currentBgIndex = 0;
+    
+    function changeBackground() {
+      currentBgIndex = (currentBgIndex + 1) % backgrounds.length;
+      const newBackground = backgrounds[currentBgIndex];
+      
+      document.body.style.background = newBackground;
+      document.body.style.backgroundSize = 'cover';
+      document.body.style.backgroundPosition = 'center';
+      document.body.style.backgroundAttachment = 'fixed';
+      
+      playSparkleSound();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Birthday Wishes Messages
+    // ========================================
+    const wishes = [
+      'May all your dreams come true, Aysha! 💫',
+      'Wishing you endless joy and love! 💖',
+      'You deserve the best birthday ever! 🌸',
+      'May this year bring amazing adventures! ✨',
+      'Shine bright like the star you are! ⭐',
+      'Sending you all the happiness! 🎉',
+      'You are absolutely wonderful, Aysha! 💝',
+      'Here\'s to your most magical year yet! 🦋',
+      'Tada! This is my wish lol. Rest AI did it ahh. Hbd anyways—17 is crazy to think lol! <3',
+    ];
+    
+    function generateWish() {
+      const wish = wishes[Math.floor(Math.random() * wishes.length)];
+      document.getElementById('wishOutput').textContent = wish;
+      playSuccessSound();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Gift Messages
+    // ========================================
+    const gifts = [
+      '🎁 A year full of laughter and love!',
+      '💝 Endless smiles and happiness!',
+      '✨ All your wishes granted!',
+      '🌟 A lifetime of beautiful moments!',
+      '💖 Love, joy, and sweet surprises!',
+      'And a big day for a big person :) ... AI cooked everything with this sentence. Idk what to say lol',
+    ];
+    
+    function openGift() {
+      const gift = gifts[Math.floor(Math.random() * gifts.length)];
+      document.getElementById('giftOutput').textContent = gift;
+      triggerConfetti();
+      playSuccessSound();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Fortune Messages
+    // ========================================
+    const fortunes = [
+      '🌸 A beautiful surprise awaits you!',
+      '💫 Your dreams will manifest soon!',
+      '🦋 Joy and love surround you always!',
+      '✨ This year brings magical moments!',
+      'When I am around, happiness follows you everywhere! 🌈',
+    ];
+    
+    function getFortune() {
+      const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+      document.getElementById('fortuneOutput').textContent = fortune;
+      playSparkleSound();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Cake Message
+    // ========================================
+    function blowCandles() {
+      document.getElementById('cakeOutput').textContent = '🕯️ You blew the candles! Your wish will come true! ✨';
+      triggerConfetti();
+      playBirthdaySong();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Balloon Messages
+    // ========================================
+    const balloonMessages = [
+      '🎈 Pop! You got a hug! 🤗',
+      '🎈 Pop! Sending you love! 💖',
+      '🎈 Pop! Good luck is yours! 🍀',
+      '🎈 Pop! You\'re amazing! ⭐',
+    ];
+    
+    function popBalloon() {
+      const msg = balloonMessages[Math.floor(Math.random() * balloonMessages.length)];
+      document.getElementById('balloonOutput').textContent = msg;
+      playPopSound();
+    }
+    
+    // ========================================
+    // 🎨 CUSTOMIZE: Spin Wheel Prizes
+    // ========================================
+    const spinPrizes = [
+      '🎯 You won endless smiles! 😊',
+      '🎯 You got a magical wish! ✨',
+      '🎯 Bonus happiness unlocked! 🌟',
+      '🎯 Extra joy coming your way! 💖',
+    ];
+    
+    function spinWheel() {
+      const prize = spinPrizes[Math.floor(Math.random() * spinPrizes.length)];
+      document.getElementById('spinOutput').textContent = prize;
+      playSuccessSound();
+    }
+    
+    // ========================================
+    // NAVIGATION
+    // ========================================
+    function showActivities() {
+      hideAllSections();
+      document.getElementById('activitiesPage').classList.add('active');
+      playClickSound();
+    }
+    
+    function showLanding() {
+      hideAllSections();
+      document.getElementById('landingPage').classList.add('active');
+      clearOutputs();
+      playClickSound();
+    }
+    
+    function showParagraph() {
+      hideAllSections();
+      document.getElementById('paragraphPage').classList.add('active');
+      playClickSound();
+    }
+    
+    function hideAllSections() {
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+    }
+    
+    function clearOutputs() {
+      document.getElementById('wishOutput').textContent = '';
+      document.getElementById('cakeOutput').textContent = '';
+      document.getElementById('giftOutput').textContent = '';
+      document.getElementById('fortuneOutput').textContent = '';
+      document.getElementById('balloonOutput').textContent = '';
+      document.getElementById('spinOutput').textContent = '';
+    }
+    
+    // ========================================
+    // 🔊 SOUND EFFECTS SYSTEM
+    // ========================================
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    
+    function playClickSound() {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.frequency.value = 800;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+      osc.start(audioContext.currentTime);
+      osc.stop(audioContext.currentTime + 0.1);
+    }
+    
+    function playSuccessSound() {
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        setTimeout(() => {
+          const osc = audioContext.createOscillator();
+          const gain = audioContext.createGain();
+          osc.connect(gain);
+          gain.connect(audioContext.destination);
+          osc.frequency.value = freq;
+          osc.type = 'sine';
+          gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+          osc.start(audioContext.currentTime);
+          osc.stop(audioContext.currentTime + 0.3);
+        }, i * 100);
+      });
+    }
+    
+    function playSparkleSound() {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.frequency.setValueAtTime(1000, audioContext.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1500, audioContext.currentTime + 0.2);
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.2);
+      osc.start(audioContext.currentTime);
+      osc.stop(audioContext.currentTime + 0.2);
+    }
+    
+    function playPopSound() {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.connect(gain);
+      gain.connect(audioContext.destination);
+      osc.frequency.value = 600;
+      osc.type = 'sine';
+      gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.08);
+      osc.start(audioContext.currentTime);
+      osc.stop(audioContext.currentTime + 0.08);
+    }
+    
+    function playBirthdaySong() {
+      const melody = [
+        {note: 523.25, duration: 0.3},
+        {note: 523.25, duration: 0.2},
+        {note: 587.33, duration: 0.5},
+        {note: 523.25, duration: 0.5},
+        {note: 698.46, duration: 0.5},
+        {note: 659.25, duration: 1.0},
+      ];
+      
+      let time = audioContext.currentTime;
+      melody.forEach(({note, duration}) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.frequency.value = note;
+        osc.type = 'triangle';
+        gain.gain.setValueAtTime(0.25, time);
+        gain.gain.exponentialRampToValueAtTime(0.01, time + duration);
+        osc.start(time);
+        osc.stop(time + duration);
+        time += duration;
+      });
+    }
+    
+    document.addEventListener('click', function(e) {
+      if (e.target.matches('button')) {
+        playClickSound();
+      }
+    });
+    
+    // ========================================
+    // 🎨 CONFETTI ANIMATION
+    // ========================================
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      
+      const confetti = [];
+      const colors = ['#d4b5e8', '#f5c4d6', '#c8daf0', '#f5e6e8', '#e8f5e9', '#fff5e4'];
+      
+      for (let i = 0; i < 120; i++) {
+        confetti.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height * 0.5,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: Math.random() * 3 + 2,
+          vx: (Math.random() - 0.5) * 3,
+          rotation: Math.random() * 360
+        });
+      }
+      
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confetti.forEach(piece => {
+          ctx.save();
+          ctx.translate(piece.x, piece.y);
+          ctx.rotate((piece.rotation * Math.PI) / 180);
+          ctx.fillStyle = piece.color;
+          ctx.fillRect(-piece.r / 2, -piece.r / 2, piece.r, piece.r);
+          ctx.restore();
+          piece.y += piece.vy;
+          piece.x += piece.vx;
+          piece.vy += 0.1;
+          piece.rotation += 2;
+        });
+        frame++;
+        if (frame < 100) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+    
+    // ========================================
+    // 🎨 FLOATING PARTICLES ANIMATION
+    // ========================================
+    const particleEmojis = ['🌸', '✨', '🦋', '💫', '🌼', '💖'];
+    
+    function createFloatingParticle() {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.textContent = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+      particle.style.left = Math.random() * 100 + 'vw';
+      particle.style.animationDelay = Math.random() * 2 + 's';
+      particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      
+      document.getElementById('floatingParticles').appendChild(particle);
+      
+      setTimeout(() => {
+        if (particle.parentNode) {
+          particle.parentNode.removeChild(particle);
+        }
+      }, 7000);
+    }
+    
+    setInterval(createFloatingParticle, 2500);
+    
+    setTimeout(createFloatingParticle, 500);
+    setTimeout(createFloatingParticle, 1000);
+    setTimeout(createFloatingParticle, 1500);
+  </script>
+</body>
+</html>
